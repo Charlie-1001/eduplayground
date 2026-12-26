@@ -14,6 +14,35 @@
     <meta property="og:image" content="https://charlie-1001.github.io/eduplayground/page-logo.png">
     <meta property="og:url" content="https://charlie-1001.github.io/eduplayground">
     <link rel="icon" href="/eduplayground/page-logo-icon.ico">
+    <!-- Script to handle SPA redirects -->
+    <script>
+      (function () {
+        const location = window.location;
+
+        // Check whether this is a redirected SPA request.
+        if (location.search.startsWith("?/")) {
+
+          // Separate the original route from query parameters.
+          const parts = location.search.slice(2).split("&");
+
+          const route = parts.shift();
+
+          const query = parts
+            .join("&")
+            .replace(/~and~/g, "&");
+
+          // Restore the original clean URL.
+          const restoredUrl =
+            location.pathname +
+            route +
+            (query ? "?" + query : "") +
+            location.hash;
+
+          window.history.replaceState(null, "", restoredUrl);
+        }
+      })();
+    </script>
+
     <script type="module" crossorigin src="/eduplayground/assets/index-DPCSg9IJ.js"></script>
     <link rel="stylesheet" crossorigin href="/eduplayground/assets/index-CUScCXuR.css">
   </head>

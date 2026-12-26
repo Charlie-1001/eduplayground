@@ -1,23 +1,55 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>eduplayground</title>
-    <meta name="title" content="EduPlayground">
-    <meta name="description"
-      content="EduPlayground is an interactive learning platform where users explore engaging game-based activities to build knowledge and skills through play.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="EduPlayground">
-    <meta property="og:description"
-      content="EduPlayground is an interactive learning platform where users explore engaging game-based activities to build knowledge and skills through play.">
-    <meta property="og:image" content="https://charlie-1001.github.io/eduplayground/page-logo.png">
-    <meta property="og:url" content="https://charlie-1001.github.io/eduplayground">
-    <link rel="icon" href="/eduplayground/page-logo-icon.ico">
-    <script type="module" crossorigin src="/eduplayground/assets/index-DPCSg9IJ.js"></script>
-    <link rel="stylesheet" crossorigin href="/eduplayground/assets/index-CUScCXuR.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting...</title>
+
+  <script>
+    (function () {
+      // Register all applications hosted on this GitHub Pages site.
+      // Always put more specific paths before more general paths.
+      const applications = [
+        "/eduplayground/games/color-match/",
+        "/eduplayground/"
+      ];
+
+      const currentPath = window.location.pathname;
+
+      // Find the application responsible for this URL.
+      const appBase = applications.find(base =>
+        currentPath.startsWith(base)
+      );
+
+      // If no application matches, return to the main application.
+      if (!appBase) {
+        window.location.replace("/eduplayground/");
+        return;
+      }
+
+      // Extract the route belonging to that application.
+      const route = currentPath.slice(appBase.length);
+
+      // Preserve query parameters and avoid confusing '&' with route data.
+      const query = window.location.search
+        .slice(1)
+        .replace(/&/g, "~and~");
+
+      // Reconstruct the URL for the application's recovery script.
+      const redirect =
+        appBase +
+        "?/" + route +
+        (query ? "&" + query : "") +
+        window.location.hash;
+
+      window.location.replace(redirect);
+    })();
+  </script>
+</head>
+
+<body>
+  <p>Redirecting to application...</p>
+</body>
+
 </html>
