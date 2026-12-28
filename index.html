@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>eduplayground</title>
+    <title>EduPlayground | Home</title>
     <meta name="title" content="EduPlayground">
     <meta name="description"
       content="EduPlayground is an interactive learning platform where users explore engaging game-based activities to build knowledge and skills through play.">
@@ -17,34 +17,25 @@
     <!-- Script to handle SPA redirects -->
     <script>
       (function () {
-        const location = window.location;
+        const parameters = new URLSearchParams(window.location.search);
+        if (!parameters.has("p")) return;
 
-        // Check whether this is a redirected SPA request.
-        if (location.search.startsWith("?/")) {
+        const base = "/eduplayground/";
+        const route = parameters.get("p") || "";
+        const query = parameters.get("q");
+        const hash = parameters.get("h");
+        const restoredUrl =
+          base +
+          route +
+          (query ? "?" + query : "") +
+          (hash ? "#" + hash : "");
 
-          // Separate the original route from query parameters.
-          const parts = location.search.slice(2).split("&");
-
-          const route = parts.shift();
-
-          const query = parts
-            .join("&")
-            .replace(/~and~/g, "&");
-
-          // Restore the original clean URL.
-          const restoredUrl =
-            location.pathname +
-            route +
-            (query ? "?" + query : "") +
-            location.hash;
-
-          window.history.replaceState(null, "", restoredUrl);
-        }
+        window.history.replaceState(null, "", restoredUrl);
       })();
     </script>
 
-    <script type="module" crossorigin src="/eduplayground/assets/index-DPCSg9IJ.js"></script>
-    <link rel="stylesheet" crossorigin href="/eduplayground/assets/index-CUScCXuR.css">
+    <script type="module" crossorigin src="/eduplayground/assets/index-D243LcaS.js"></script>
+    <link rel="stylesheet" crossorigin href="/eduplayground/assets/index-BZCZY_9e.css">
   </head>
   <body>
     <div id="root"></div>
